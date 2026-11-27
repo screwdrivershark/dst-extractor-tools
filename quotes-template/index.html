@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DST Quotes Extractor</title>
+    <link rel="icon" href="../images/favicon.svg" sizes="any" type="image/svg+xml">
+    <script src="../fengari-web.js" type="text/javascript"></script>
+    <script src="./index.js" type="module" defer></script>
+    <style>
+        body {
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+            margin-top: 30px;
+            color: white;
+            font-family: Menlo, Consolas, Monaco, Liberation Mono, Lucida Console, monospace;
+            line-height: 1.25em;
+        }
+
+        .default-bg {
+            background-color: #1b1b1b;
+            color: white;
+        }
+
+        body>div {
+            display: flex;
+            flex-direction: column;
+        }
+
+        div>* {
+            margin-bottom: 15px;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-around;
+        }
+
+        #quote-id-input {
+            min-width: 280px;
+        }
+
+        #log {
+            background-color: #343434;
+            min-height: 2rem;
+            font-size: 13px;
+            white-space: preserve;
+        }
+
+        .template-container {
+            position: relative;
+        }
+
+        #template {
+            min-height: 25em;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        #copy {
+            position: absolute;
+            right: 15px;
+            top: 15px;
+        }
+
+        .how-to code {
+            background-color: #343434;
+            padding: 0 2px;
+        }
+
+        .how-to h2 {
+            margin-top: 30px;
+        }
+
+        figure {
+            display: inline-block;
+            margin: 20px 20px;
+        }
+
+        figure figcaption {
+            text-align: center;
+            font-size: .85rem;
+            font-style: italic;
+        }
+
+        pre {
+            background-color: #343434;
+        }
+
+        a:visited {
+            color: orange;
+        }
+    </style>
+</head>
+
+<body class="default-bg">
+    <div>
+        <div class="controls">
+            <input id="file-input" type="file" accept=".lua" multiple />
+            <form id="search">
+                <label for="quote-id-input">Enter quote identifier:</label>
+                <input id="quote-id-input" type="text" name="quote-id" />
+                <button type="submit">Search</button>
+            </form>
+        </div>
+        <div id="log"></div>
+        <div class="template-container">
+            <textarea id="template" class="default-bg"></textarea>
+            <button id="copy" title="Copy">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                    class="bi bi-clipboard" viewBox="0 0 16 16">
+                    <path
+                        d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1z" />
+                    <path
+                        d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0z" />
+                </svg>
+            </button>
+        </div>
+        <section class="how-to">
+            <h2 id="how-to-heading">How to use</h2>
+            <ol>
+                <li>
+                    <p>
+                        Create a folder for easy access to the .lua speech files.
+                        The files are in the <code>scripts</code> folder which should be located in
+                        <code>...\Steam\steamapps\common\Don't Starve Together\data\databundles\</code>.
+                    </p>
+                    <figure>
+                        <img src="../images/files_location.webp" width="500" />
+                        <figcaption>Location of the speech files</figcaption>
+                    </figure>
+                    <ul>
+                        <li>
+                            <p>
+                                Either simply unzip the <code>scripts</code> folder and optionally copy all files called
+                                <code>speech_[character].lua</code> to a new folder.
+                            </p>
+                        </li>
+                        <li>
+                            <p>
+                                Or browse the zipped scripts folder and copy all files called
+                                <code>speech_[character].lua</code> to a new folder.
+                            </p>
+                        </li>
+                    </ul>
+                    <figure>
+                        <img src="../images/search_files.webp" width="500" />
+                        <figcaption>Selecting the files before copying</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="../images/copied_files.webp" width="500" />
+                        <figcaption>New folder with all files copied</figcaption>
+                    </figure>
+                    <p>
+                        If you copied the speech files to a new folder or unzipped the <code>scripts</code> folder,
+                        you must do that again when a update for DST has released, otherwise the speech files might be
+                        outdated!
+                    </p>
+                </li>
+                <li>
+                    <p>Click the browse button and select all .lua speech files.</p>
+                </li>
+                <li>
+                    <p>
+                        Enter a quote identifier and click the search button. Then you can click the clipboard button
+                        (<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-clipboard" viewBox="0 0 16 16">
+                            <path
+                                d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1z" />
+                            <path
+                                d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0z" />
+                        </svg>) to copy the quotes template and insert it in the wiki's source editor.
+                    </p>
+
+                    <p>
+                        The quote identifier is the name of all the variables required to find a quote, separated by a
+                        dot.
+
+                        In the example below, if you wanted to get the quotes for examining/describing the multiplayer
+                        portal, you'd have to enter <code>describe.multiplayer_portal</code>.
+                    </p>
+                    <pre>
+DESCRIBE =
+{
+    MULTIPLAYER_PORTAL = "Too bad it can't get us home.",
+    MULTIPLAYER_PORTAL_MOONROCK = "This one looks way fancier... but still can't get us home.",
+    MOONROCKIDOL = "Usually these kind of things are locked in an ancient temple guarded by a monster.",
+    CONSTRUCTION_PLANS = "I'm good at following instructions! I have a badge for it!",
+
+    ANTLION =
+    {
+        GENERIC = "Hi!",
+        VERYHAPPY = "We're becoming pals already.",
+        UNHAPPY = "It's hard to read her expression...",
+    },
+...
+</pre>
+                    <p>
+                        You can also enter e.g. <code>describe.antlion</code> to get a template that includes all quotes
+                        for it, separated by a tabber.
+                        Then you should also check the default tab names and maybe change them and their order.
+                    </p>
+                </li>
+                <li>
+                    <p>
+                        Optionally edit the <code>choose</code> parameter or add a <code>source</code> parameter, as
+                        described in the <a href="https://dontstarve.wiki.gg/wiki/Template:Quotes">quotes template</a>.
+                    </p>
+                </li>
+            </ol>
+            <h3 id="special-cases">Special cases</h3>
+            <p>
+                The tool detects whether the speech files are from singleplayer DS or from DST by looking for
+                characters exclusive to either game. If neither is found, it assumes DST.
+                Don't mix files from both games in one selection.
+            </p>
+            <p>
+                For modded characters, just select a valid <code>speech_[character].lua</code> file and it will use
+                <code>[character]</code> as the parameter in the quotes template for that character. This might not
+                be the correct parameter name.
+            </p>
+            <h2 id="why-use-heading">Why to use</h2>
+            <ul>
+                <li>It is faster.</li>
+                <li>It takes care of Wigfrid's special spelling, which differs between DS and DST.</li>
+            </ul>
+            <h2 id="source">Source</h2>
+            <p>
+                Check the source on <a href="https://github.com/screwdrivershark/dst-extractor-tools">Github</a>.
+            </p>
+        </section>
+    </div>
+
+</body>
+
+</html>

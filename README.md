@@ -1,10 +1,15 @@
-# Don't Starve Quotes Extractor
+# DST Extractor Tools
 
-This tool takes the lua files from the Don't Starve games and extracts pieces of quotes from it and formats it for the <https://dontstarve.wiki.gg/wiki/Template:Quotes> MediaWiki template.
+Tools for working with the Don't Starve speech files for <https://dontstarve.wiki.gg>.
 
-[speech_wilson.lua](speech_wilson.lua) is a short sample showing the structure of a speech file.
+## Tools
 
-## todo
+* [Quotes Template](quotes-template/) takes the speech files from the Don't Starve games and extracts pieces of quotes from it and formats it for the <https://dontstarve.wiki.gg/wiki/Template:Quotes> MediaWiki template.
+* [All Quotes](all-quotes/) generates parts of the Character/Quotes pages based on a structured snippet.
+
+## TODO
+
+### quotes template
 
 * does it properly handle that warly is the only character that doesn't have quotes for QUAGMIRE_PIGEON? should it only say "no quotes found" once or for each key?
 * how does it handle line breaks in a quote? e.g. woodie for gold nugget. convert to <br>?

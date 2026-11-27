@@ -1,3 +1,4 @@
+-- short sample showing the structure of a speech file
 return {
 	ACTIONFAIL =
 	{
