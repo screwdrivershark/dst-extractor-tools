@@ -115,7 +115,7 @@ function handleSearch(e) {
                 throw new Error("Quote identifier points to an array/table and not a single quote.");
             }
             input.result = postProcessor(data);
-            templateElement.value += `* ${input.description} - "${input.result}"\n`;
+            templateElement.value += `*${input.description} - "${input.result}"\n`;
         } catch (error) {
             if (error instanceof SyntaxError) {
                 logger.error(`Failed to parse the speech file for ${input.id}: ${error.message}`);
