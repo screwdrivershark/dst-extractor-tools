@@ -13,6 +13,12 @@ Tools for working with the Don't Starve speech files for <https://dontstarve.wik
 
 * does it properly handle that warly is the only character that doesn't have quotes for QUAGMIRE_PIGEON? should it only say "no quotes found" once or for each key?
 * how does it handle line breaks in a quote? e.g. woodie for gold nugget. convert to <br>?
+* handle structure of all (common) mod speech files
+
+### all quotes
+
+* handle structure of all (common) mod speech files
+* if a heading is detected, skip it and ideally add it in the correct location in the output
 
 ## Fengari (Lua in JS)
 
