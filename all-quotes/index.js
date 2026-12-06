@@ -110,14 +110,12 @@ function handleSearch(e) {
         logger.debug(`quoteIds: ${quoteIds}`);
         logger.debug(`Searching quotes for identifier "${quoteIds}".`);
         try {
-            //logger.debug(`fileData 0: ${fileDatum.data}`);
             const data = searchQuote(fileDatum.data, quoteIds);
             if (typeof data == "object") {
                 throw new Error("Quote identifier points to an array/table and not a single quote.");
             }
             input.result = postProcessor(data);
-            //logger.debug(`data: ${data}`);
-            templateElement.value += `${input.description} - "${input.result}"\n`;
+            templateElement.value += `* ${input.description} - "${input.result}"\n`;
         } catch (error) {
             if (error instanceof SyntaxError) {
                 logger.error(`Failed to parse the speech file for ${input.id}: ${error.message}`);
@@ -179,8 +177,6 @@ function getInputs() {
             if (description.length == 0) {
                 throw new Error(`line ${lineIndex} is missing a description after the comma`);
             }
-            //logger.info(id);
-            //logger.info(description);
             inputs.push({ id: id, description: description });
         });
         return inputs;
